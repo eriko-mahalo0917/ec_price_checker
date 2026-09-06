@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 220" width="740" height="220" font-family="'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+
+  <!-- 背景 -->
+  <rect width="740" height="220" fill="#1e1e2e" rx="12"/>
+
+  <!-- Pythonプログラム ボックス -->
+  <rect x="40" y="70" width="180" height="80" rx="10" fill="#313244" stroke="#89b4fa" stroke-width="2"/>
+  <text x="130" y="103" text-anchor="middle" fill="#cdd6f4" font-size="14" font-weight="bold">Pythonプログラム</text>
+  <text x="130" y="123" text-anchor="middle" fill="#89b4fa" font-size="12">rakuten_api.py</text>
+  <text x="130" y="141" text-anchor="middle" fill="#a6e3a1" font-size="11">requests.get(url, params)</text>
+
+  <!-- 楽天API ボックス -->
+  <rect x="520" y="70" width="180" height="80" rx="10" fill="#313244" stroke="#f38ba8" stroke-width="2"/>
+  <text x="610" y="103" text-anchor="middle" fill="#cdd6f4" font-size="14" font-weight="bold">楽天 API</text>
+  <text x="610" y="123" text-anchor="middle" fill="#f38ba8" font-size="12">openapi.rakuten.co.jp</text>
+  <text x="610" y="141" text-anchor="middle" fill="#fab387" font-size="11">商品検索エンドポイント</text>
+
+  <!-- リクエスト矢印（→） -->
+  <line x1="225" y1="97" x2="515" y2="97" stroke="#a6e3a1" stroke-width="2" stroke-dasharray="6,3"/>
+  <polygon points="515,91 527,97 515,103" fill="#a6e3a1"/>
+  <!-- リクエストラベル -->
+  <rect x="300" y="60" width="140" height="26" rx="5" fill="#1e1e2e"/>
+  <text x="370" y="77" text-anchor="middle" fill="#a6e3a1" font-size="12" font-weight="bold">📤 リクエスト</text>
+  <text x="370" y="55" text-anchor="middle" fill="#6c7086" font-size="10">keyword / hits=30 / page</text>
+
+  <!-- レスポンス矢印（←） -->
+  <line x1="225" y1="123" x2="515" y2="123" stroke="#89b4fa" stroke-width="2" stroke-dasharray="6,3"/>
+  <polygon points="225,117 213,123 225,129" fill="#89b4fa"/>
+  <!-- レスポンスラベル -->
+  <rect x="300" y="126" width="140" height="26" rx="5" fill="#1e1e2e"/>
+  <text x="370" y="143" text-anchor="middle" fill="#89b4fa" font-size="12" font-weight="bold">📥 レスポンス</text>
+  <text x="370" y="158" text-anchor="middle" fill="#6c7086" font-size="10">JSON: 商品名 / 価格 / ショップ名</text>
+
+  <!-- 下部の補足 -->
+  <text x="370" y="195" text-anchor="middle" fill="#585b70" font-size="11">timeout=10秒　／　エラー時は None を返す　／　最大30件 × 5ページ = 150件</text>
+
+</svg>
