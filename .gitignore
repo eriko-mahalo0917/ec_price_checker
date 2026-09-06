@@ -15,3 +15,13 @@ __pycache__/
 
 # 取得したデータ（CSVなど）をGit管理したくない場合は追加
 data/*.csv
+
+# loggerが出力するログファイル（例: 260401Debug.log）
+*Debug.log
+
+# PyInstallerのビルド生成物
+build/
+dist/
+
+# ローカル環境固有のClaude設定
+.claude/settings.local.json
