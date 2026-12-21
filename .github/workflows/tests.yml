@@ -1,0 +1,28 @@
+# プルリクエストやpushのたびにテストを自動実行する設定
+name: テスト
+
+# いつ実行するか
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # GitHubが用意したLinuxのサーバーで実行する
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. リポジトリのコードを取ってくる
+      - uses: actions/checkout@v6
+
+      # 2. Pythonを準備する（手元と同じ3.14）
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      # 3. 必要なライブラリをインストールする
+      - run: pip install -r requirements.txt
+
+      # 4. テストを実行する
+      - run: python -m pytest tests/ -v
