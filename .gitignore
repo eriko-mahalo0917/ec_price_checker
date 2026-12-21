@@ -17,8 +17,9 @@ __pycache__/
 # 取得したデータ（CSVなど）をGit管理したくない場合は追加
 data/*.csv
 
-# loggerが出力するログファイル（例: 260401Debug.log）
+# loggerが出力するログファイル（例: logs/260401Debug.log）
 *Debug.log
+logs/
 
 # PyInstallerのビルド生成物
 build/
