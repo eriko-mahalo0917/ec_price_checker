@@ -9,6 +9,7 @@ env/
 # キャッシュ: Pythonが実行時に自動生成する不要なファイル
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # OS固有のファイル: Macの隠しファイルなど
 .DS_Store
