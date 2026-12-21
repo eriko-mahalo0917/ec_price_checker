@@ -36,3 +36,35 @@ class PriceStats:
         }
         self.logger.info(f"統計：最安値={price_summary['min_price']}円\n 平均={price_summary['avr_price']}円 \n 最高値={price_summary['max_price']}円 ")
         return price_summary
+
+    # -----------------------
+    # 価格変動率の計算
+    # -----------------------
+    def calculate_price_change_rate(self, previous_price: float, current_price: float) -> float:
+        """
+        前回の価格と今回の価格から、価格変動率（%）を計算する。
+
+        Args:
+            previous_price: 前回の価格
+            current_price: 今回の価格
+
+        Returns:
+            価格変動率（%）。値上げならプラス、値下げならマイナスになる。
+            例：20%値上げなら 20.0、20%値下げなら -20.0
+
+        Raises:
+            ValueError: previous_price または current_price が0以下の場合
+        """
+        self.logger.info(f"価格変動率の計算を開始します：previous_price={previous_price}円, current_price={current_price}円")
+
+        if previous_price <= 0:
+            self.logger.error(f"previous_priceは0より大きい必要があります：{previous_price}")
+            raise ValueError(f"previous_priceは0より大きい必要があります：{previous_price}")
+        if current_price <= 0:
+            self.logger.error(f"current_priceは0より大きい必要があります：{current_price}")
+            raise ValueError(f"current_priceは0より大きい必要があります：{current_price}")
+
+        #(今の価格-前回の価格)÷前回の価格×100　→　値下げはマイナス、値上げはプラスになる
+        rate = round((current_price - previous_price) / previous_price * 100, 1)
+        self.logger.info(f"価格変動率：{rate}%")
+        return rate

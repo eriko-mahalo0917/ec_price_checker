@@ -1,6 +1,7 @@
 ##################################################
 #APIリクエストをするため
 import requests
+#型ヒント
 from typing import Optional
 #環境変数を使うための上旬ライブラリ
 import os
@@ -40,8 +41,8 @@ class RakutenAPI:
     def search(self, product_name: str, page: int = 1) -> Optional[dict]:
         self.logger.info(f"楽天API検索を開始します:{product_name}")
         
-        #APIエンドポイント
-        url = "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20220601"
+        #APIエンドポイント（2026年7月時点の最新バージョン。古いバージョンだと「API Configuration not found」エラーになる）
+        url = "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701"
         
         #リクエストパラメーターを渡す(何をお願いするか)
         #applicationID:楽天が決めている
