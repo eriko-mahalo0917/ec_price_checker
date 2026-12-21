@@ -3,7 +3,10 @@
 import logging
 #現時点の日付をしるために呼び出す
 from datetime import datetime
+#プロジェクトのフォルダの場所を取得する
+from utils.path_helper import get_root_path
 
+from datetime import datetime
 #$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$%$$$$$$$$$$$$$$$$$$$
 #**********************************************************************************
 #Formatterは標準モジュールの中にあるものをクラスとして呼び出して継承している
@@ -63,7 +66,9 @@ class SimpleLogger:
             #ログFileを出力を定義
             #拡張する際にはここのPathを変更する
             #記録を保存するためのFileの名前を決めている（250927Debug.log）
-            log_file_path = f"{self.currentDate}Debug.log"
+            log_dir = get_root_path() / "logs"
+            log_dir.mkdir(exist_ok=True)
+            log_file_path = log_dir / f"{self.currentDate}Debug.log"
             
             #ログをFileに出力させる設定
             #encoding="utf-8"は、日本語が文字化しないようにしている
