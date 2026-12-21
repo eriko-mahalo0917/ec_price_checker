@@ -14,10 +14,10 @@ jobs:
 
     steps:
       # 1. リポジトリのコードを取ってくる
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       # 2. Pythonを準備する（手元と同じ3.14）
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
 
